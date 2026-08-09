@@ -1,0 +1,451 @@
+/* ==========================================
+   MAGIC PARTICLE HAND
+   Main Styles
+========================================== */
+
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Page */
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+}
+
+
+/* Body */
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: white;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 50%,
+            #15183d 0%,
+            #070719 45%,
+            #010107 100%
+        );
+
+}
+
+
+/* ==========================================
+   PARTICLE CANVAS
+========================================== */
+
+#canvas {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+
+}
+
+
+/* ==========================================
+   WEBCAM
+========================================== */
+
+#video {
+
+    /*
+       We don't show the camera image.
+       The camera is only used for
+       hand tracking.
+    */
+
+    position: fixed;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.title {
+
+    position: fixed;
+
+    top: 28px;
+    left: 32px;
+
+    z-index: 10;
+
+    pointer-events: none;
+
+}
+
+
+.title h1 {
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+
+        0 0 10px
+        rgba(120, 180, 255, 0.9),
+
+        0 0 25px
+        rgba(120, 100, 255, 0.6);
+
+}
+
+
+.title p {
+
+    margin-top: 8px;
+
+    font-size: 14px;
+
+    color:
+        rgba(255, 255, 255, 0.65);
+
+}
+
+
+/* ==========================================
+   GESTURE STATUS
+========================================== */
+
+#gestureStatus {
+
+    position: fixed;
+
+    top: 28px;
+    right: 30px;
+
+    z-index: 10;
+
+    padding:
+        12px 20px;
+
+    border:
+
+        1px solid
+        rgba(255, 255, 255, 0.18);
+
+    border-radius: 30px;
+
+    background:
+
+        rgba(10, 10, 35, 0.55);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    box-shadow:
+
+        0 0 20px
+        rgba(100, 150, 255, 0.2);
+
+}
+
+
+/* ==========================================
+   INSTRUCTIONS
+========================================== */
+
+.instructions {
+
+    position: fixed;
+
+    bottom: 25px;
+    left: 30px;
+
+    z-index: 10;
+
+    padding:
+        14px 18px;
+
+    border-radius: 15px;
+
+    background:
+
+        rgba(10, 10, 30, 0.45);
+
+    border:
+
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color:
+
+        rgba(255, 255, 255, 0.75);
+
+    pointer-events: none;
+
+}
+
+
+.instructions p {
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   CAMERA STATUS
+========================================== */
+
+.camera-status {
+
+    position: fixed;
+
+    right: 30px;
+    bottom: 25px;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    color:
+
+        rgba(255, 255, 255, 0.55);
+
+}
+
+
+/* Green camera dot */
+
+.camera-dot {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #35ff9c;
+
+    box-shadow:
+
+        0 0 10px
+        #35ff9c;
+
+    animation:
+
+        cameraPulse 1.5s
+        infinite;
+
+}
+
+
+/* Camera animation */
+
+@keyframes cameraPulse {
+
+    0% {
+
+        opacity: 0.4;
+
+        transform:
+            scale(0.8);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.15);
+
+    }
+
+    100% {
+
+        opacity: 0.4;
+
+        transform:
+            scale(0.8);
+
+    }
+
+}
+
+
+/* ==========================================
+   BACKGROUND EFFECT
+========================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(80, 120, 255, 0.12),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(180, 70, 255, 0.10),
+            transparent 25%
+        );
+
+    pointer-events: none;
+
+    animation:
+
+        backgroundMove
+        8s
+        ease-in-out
+        infinite
+        alternate;
+
+}
+
+
+/* Background movement */
+
+@keyframes backgroundMove {
+
+    from {
+
+        transform:
+            scale(1);
+
+    }
+
+    to {
+
+        transform:
+            scale(1.15);
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+
+    .title {
+
+        top: 18px;
+
+        left: 18px;
+
+    }
+
+
+    .title h1 {
+
+        font-size: 22px;
+
+    }
+
+
+    .title p {
+
+        font-size: 12px;
+
+    }
+
+
+    #gestureStatus {
+
+        top: 18px;
+
+        right: 18px;
+
+        padding:
+            9px 13px;
+
+        font-size: 10px;
+
+    }
+
+
+    .instructions {
+
+        left: 18px;
+
+        bottom: 18px;
+
+        font-size: 11px;
+
+    }
+
+
+    .camera-status {
+
+        right: 18px;
+
+        bottom: 18px;
+
+    }
+
+}

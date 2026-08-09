@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Magic Particle Hand</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe Hands -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js">
+    </script>
+
+    <!-- MediaPipe Camera -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Background Canvas -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Hidden Webcam -->
+    <video
+        id="video"
+        autoplay
+        playsinline>
+    </video>
+
+
+    <!-- Header -->
+    <div class="title">
+
+        <h1>✨ Magic Particle Hand</h1>
+
+        <p>
+            Control the particles with your hand
+        </p>
+
+    </div>
+
+
+    <!-- Gesture Status -->
+    <div id="gestureStatus">
+
+        ✨ SHOW YOUR HAND
+
+    </div>
+
+
+    <!-- Instructions -->
+    <div class="instructions">
+
+        <p>☝️ Move your finger — Magic</p>
+
+        <p>🤏 Pinch — Attract particles</p>
+
+        <p>✋ Open hand — Explosion</p>
+
+    </div>
+
+
+    <!-- Camera Status -->
+    <div class="camera-status">
+
+        <span class="camera-dot"></span>
+
+        <span>Camera Ready</span>
+
+    </div>
+
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
